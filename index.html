@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S/oie — You are the silk.</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@200;300;400;500&family=Noto+Sans+JP:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0a;
+  --bg-card: #111111;
+  --bg-subtle: #161616;
+  --text: #e8e4de;
+  --text-muted: #8a857d;
+  --text-dim: #5a5650;
+  --accent: #c4a882;
+  --accent-soft: rgba(196,168,130,0.12);
+  --border: rgba(255,255,255,0.06);
+  --border-hover: rgba(255,255,255,0.12);
+  --serif: 'Cormorant Garamond', serif;
+  --sans: 'Outfit', 'Noto Sans JP', sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-weight: 300;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.container { max-width: 900px; margin: 0 auto; padding: 0 2rem; }
+.fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+.delay-1 { transition-delay: 0.15s; }
+.delay-2 { transition-delay: 0.3s; }
+.delay-3 { transition-delay: 0.45s; }
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '/';
+  position: absolute;
+  font-family: var(--serif);
+  font-size: clamp(40vw, 50vw, 60vw);
+  font-weight: 300;
+  color: rgba(255,255,255,0.015);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  line-height: 1;
+}
+
+.hero-powered {
+  font-size: 10px;
+  letter-spacing: 0.35em;
+  color: var(--text-dim);
+  margin-bottom: 3rem;
+  text-transform: uppercase;
+}
+
+.hero-logo {
+  font-family: var(--serif);
+  font-size: clamp(48px, 10vw, 96px);
+  font-weight: 300;
+  letter-spacing: 0.35em;
+  color: var(--text);
+  margin-bottom: 0.25rem;
+  line-height: 1;
+}
+
+.hero-logo .slash {
+  color: var(--accent);
+  font-weight: 300;
+}
+
+.hero-tagline {
+  font-family: var(--serif);
+  font-size: clamp(16px, 2.5vw, 22px);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--text-muted);
+  margin-top: 1.5rem;
+  letter-spacing: 0.08em;
+}
+
+.hero-tagline-ja {
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--text-dim);
+  margin-top: 0.5rem;
+  letter-spacing: 0.15em;
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-dim);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+}
+
+.hero-scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--text-dim), transparent);
+  animation: scroll-pulse 2s ease-in-out infinite;
+}
+
+@keyframes scroll-pulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(0.6); }
+  50% { opacity: 1; transform: scaleY(1); }
+}
+
+.section {
+  padding: 8rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.section-label {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(24px, 4vw, 36px);
+  font-weight: 400;
+  color: var(--text);
+  line-height: 1.5;
+  margin-bottom: 2.5rem;
+}
+
+.section-body {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 2;
+  max-width: 600px;
+}
+
+.section-body em {
+  font-style: normal;
+  color: var(--text);
+  font-weight: 400;
+}
+
+.anatomy {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0;
+  margin: 3rem 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.anatomy-side { padding: 2.5rem 2rem; }
+.anatomy-left { text-align: right; }
+.anatomy-right { text-align: left; }
+
+.anatomy-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+
+.anatomy-slash {
+  font-family: var(--serif);
+  font-size: 64px;
+  font-weight: 300;
+  color: var(--accent);
+}
+
+.anatomy-word {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 400;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.anatomy-reading {
+  font-size: 11px;
+  color: var(--text-dim);
+  letter-spacing: 0.1em;
+  margin-bottom: 12px;
+}
+
+.anatomy-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+.meanings { margin: 3rem 0; }
+
+.meaning-item {
+  display: flex;
+  gap: 2rem;
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--border);
+  transition: border-color 0.3s;
+}
+
+.meaning-item:hover { border-color: var(--border-hover); }
+.meaning-item:last-child { border-bottom: none; }
+
+.meaning-num {
+  font-family: var(--serif);
+  font-size: 14px;
+  color: var(--text-dim);
+  min-width: 32px;
+  padding-top: 2px;
+}
+
+.meaning-title {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--text);
+  margin-bottom: 8px;
+  letter-spacing: 0.02em;
+}
+
+.meaning-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.9;
+}
+
+.philosophy-text {
+  font-size: 15px;
+  color: var(--text-muted);
+  line-height: 2.2;
+  max-width: 620px;
+}
+
+.philosophy-text em {
+  font-style: normal;
+  color: var(--accent);
+  font-weight: 400;
+}
+
+.promises {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin: 3rem 0;
+}
+
+.promise-card {
+  padding: 2.5rem 2rem;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  transition: border-color 0.4s, background 0.4s;
+}
+
+.promise-card:hover {
+  border-color: var(--border-hover);
+  background: var(--bg-card);
+}
+
+.promise-num {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--text-dim);
+  margin-bottom: 1rem;
+}
+
+.promise-title {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--text);
+  margin-bottom: 1rem;
+}
+
+.promise-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.9;
+}
+
+.journey { margin: 3rem 0; }
+
+.journey-step {
+  display: flex;
+  gap: 2rem;
+  position: relative;
+}
+
+.journey-line {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 20px;
+  padding-top: 6px;
+}
+
+.journey-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1px solid var(--text-dim);
+  background: transparent;
+  flex-shrink: 0;
+  transition: all 0.3s;
+}
+
+.journey-step:last-child .journey-dot {
+  background: var(--accent);
+  border-color: var(--accent);
+  width: 8px;
+  height: 8px;
+}
+
+.journey-connector {
+  width: 1px;
+  flex: 1;
+  background: var(--border);
+}
+
+.journey-content {
+  flex: 1;
+  padding-bottom: 2.5rem;
+}
+
+.journey-title {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.journey-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+.journey-moment {
+  font-family: var(--serif);
+  font-size: 13px;
+  font-style: italic;
+  color: var(--text-dim);
+  margin-top: 8px;
+}
+
+.voice {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  margin: 3rem 0;
+}
+
+.voice-row {
+  display: flex;
+  padding: 1.25rem 2rem;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.3s;
+}
+
+.voice-row:last-child { border-bottom: none; }
+.voice-row:hover { background: var(--bg-card); }
+
+.voice-label {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  min-width: 80px;
+  padding-top: 3px;
+}
+
+.voice-content {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+.final {
+  padding: 10rem 0;
+  text-align: center;
+  position: relative;
+}
+
+.final::before {
+  content: '/';
+  position: absolute;
+  font-family: var(--serif);
+  font-size: 30vw;
+  font-weight: 300;
+  color: rgba(196,168,130,0.03);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.final-label {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  margin-bottom: 2.5rem;
+}
+
+.final-text {
+  font-family: var(--serif);
+  font-size: clamp(18px, 3vw, 24px);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--text-muted);
+  line-height: 2.2;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.final-text em {
+  font-style: italic;
+  color: var(--text);
+  font-weight: 400;
+}
+
+.final-logo {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 300;
+  letter-spacing: 0.3em;
+  color: var(--text);
+  margin-top: 4rem;
+}
+
+.final-logo .slash { color: var(--accent); }
+
+.footer {
+  padding: 3rem 0;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-dim);
+  letter-spacing: 0.1em;
+}
+
+@media (max-width: 640px) {
+  .container { padding: 0 1.25rem; }
+  .section { padding: 5rem 0; }
+  .anatomy { grid-template-columns: 1fr; }
+  .anatomy-left { text-align: left; }
+  .anatomy-center {
+    border-left: none;
+    border-right: none;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 1.5rem;
+  }
+  .anatomy-slash { font-size: 48px; }
+  .promises { grid-template-columns: 1fr; }
+  .meaning-item { gap: 1rem; }
+  .voice-row { flex-direction: column; gap: 4px; }
+  .voice-label { min-width: unset; }
+  .final { padding: 6rem 0; }
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-powered fade-in">Uluu Inc.</div>
+  <h1 class="hero-logo fade-in delay-1">S <span class="slash">/</span> oie</h1>
+  <p class="hero-tagline fade-in delay-2">"You are the silk."</p>
+  <p class="hero-tagline-ja fade-in delay-3">あなた自身が、絹。</p>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="fade-in">
+      <div class="section-label">Name anatomy</div>
+      <h2 class="section-title">スラッシュが結ぶ、<br>ふたつの真実。</h2>
+    </div>
+    <div class="anatomy fade-in delay-1">
+      <div class="anatomy-side anatomy-left">
+        <div class="anatomy-word">S</div>
+        <div class="anatomy-reading">Self / Soi</div>
+        <div class="anatomy-desc">自分自身。<br>あなたという存在、<br>そのすべて。</div>
+      </div>
+      <div class="anatomy-center">
+        <div class="anatomy-slash">/</div>
+      </div>
+      <div class="anatomy-side anatomy-right">
+        <div class="anatomy-word">oie</div>
+        <div class="anatomy-reading">Soie — 絹</div>
+        <div class="anatomy-desc">絹の輝き。<br>飾らないのに、<br>触れると忘れられない。</div>
+      </div>
+    </div>
+    <div class="section-body fade-in delay-2">
+      スラッシュは「または」ではなく<em>「イコール」</em>。<br>
+      S/oie は「自分 = 絹」と読む。<br><br>
+      あなた自身がすでに美しいという事実を、<br>記号ひとつで宣言するブランド名です。
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="fade-in">
+      <div class="section-label">The slash means</div>
+      <h2 class="section-title">「 / 」に込めた意味。</h2>
+    </div>
+    <div class="meanings">
+      <div class="meaning-item fade-in">
+        <div class="meaning-num">01</div>
+        <div>
+          <div class="meaning-title">分けない、という宣言</div>
+          <div class="meaning-desc">「自分」と「美しさ」は別物じゃない。スラッシュはふたつを分断しているように見えて、実は一本の線で繋いでいる。あなたと美しさの間にある壁を、一画で消す記号。</div>
+        </div>
+      </div>
+      <div class="meaning-item fade-in">
+        <div class="meaning-num">02</div>
+        <div>
+          <div class="meaning-title">光の筋</div>
+          <div class="meaning-desc">「/」の形はそのまま、暗闇に一筋差し込む光。ダークトーンの空間にトラックライトがひと筋の光を落とす——あの空間体験が、ロゴの中に宿っている。</div>
+        </div>
+      </div>
+      <div class="meaning-item fade-in">
+        <div class="meaning-num">03</div>
+        <div>
+          <div class="meaning-title">転換点</div>
+          <div class="meaning-desc">スラッシュは文脈を切り替える記号。「今までの自分 / これからの自分」。S/oie に来るたびに、新しい自分に出会い直す。その瞬間を、一画に凝縮。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="fade-in">
+      <div class="section-label">Philosophy</div>
+      <h2 class="section-title">「いい」じゃなく<br>「好き」と言える指先を。</h2>
+    </div>
+    <div class="philosophy-text fade-in delay-1">
+      S/oie が提案するのは、他人に褒められるネイルではありません。<br><br>
+      自分で自分の指先を見て、<em>「好き」</em>と思えること。<br>
+      打ち合わせ中にふと目に入る爪の色に、小さく気分が上がること。<br>
+      スマホを持つ手が、自分の手だと気づいて嬉しくなること。<br><br>
+      その繰り返しが<em>自己肯定感</em>になる。<br><br>
+      私たちは、ネイルを通じて<br>「自分を好きでいられる日常」を設計します。
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="fade-in">
+      <div class="section-label">Two promises</div>
+      <h2 class="section-title">S/oie のふたつの約束</h2>
+    </div>
+    <div class="promises">
+      <div class="promise-card fade-in delay-1">
+        <div class="promise-num">Promise 01</div>
+        <div class="promise-title">Affirmer</div>
+        <div class="promise-desc">
+          あなたの「好き」を最優先にする。<br><br>
+          流行っているから、ではなく「私がこれを好き」という直感を大切にするカウンセリング。迷ったときも、否定しない。一緒に「好き」を探す。
+        </div>
+      </div>
+      <div class="promise-card fade-in delay-2">
+        <div class="promise-num">Promise 02</div>
+        <div class="promise-title">Sublimer</div>
+        <div class="promise-desc">
+          あなたの「好き」を最高純度に仕上げる。<br><br>
+          好きの方向が決まったら、その先はプロの仕事。技術で「好き」を「これ以上ない仕上がり」に昇華する。期待を超える指先を。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="fade-in">
+      <div class="section-label">Customer journey</div>
+      <h2 class="section-title">S/oie で過ごす時間の設計</h2>
+    </div>
+    <div class="journey fade-in delay-1">
+      <div class="journey-step">
+        <div class="journey-line"><div class="journey-dot"></div><div class="journey-connector"></div></div>
+        <div class="journey-content">
+          <div class="journey-title">来店 — 日常から切り離される</div>
+          <div class="journey-desc">ダークトーンの空間に、一筋の光。日常の役割を脱いで、「自分」に戻る瞬間。</div>
+          <div class="journey-moment">"ここでは、ただの私でいい。"</div>
+        </div>
+      </div>
+      <div class="journey-step">
+        <div class="journey-line"><div class="journey-dot"></div><div class="journey-connector"></div></div>
+        <div class="journey-content">
+          <div class="journey-title">カウンセリング — 「好き」を言語化する</div>
+          <div class="journey-desc">漠然とした「こういうのが好き」を、ネイリストと一緒に形にしていく。否定されない安心感の中で、自分の好みに気づく。</div>
+          <div class="journey-moment">"私、こういうの好きだったんだ。"</div>
+        </div>
+      </div>
+      <div class="journey-step">
+        <div class="journey-line"><div class="journey-dot"></div><div class="journey-connector"></div></div>
+        <div class="journey-content">
+          <div class="journey-title">施術 — 好きが形になる</div>
+          <div class="journey-desc">自分の「好き」が、プロの技術で指先に宿っていく過程。仕上がるまでの時間そのものが贅沢。</div>
+          <div class="journey-moment">"どんどん私らしくなっていく。"</div>
+        </div>
+      </div>
+      <div class="journey-step">
+        <div class="journey-line"><div class="journey-dot"></div><div class="journey-connector"></div></div>
+        <div class="journey-content">
+          <div class="journey-title">仕上がり — 自分を肯定する</div>
+          <div class="journey-desc">完成した指先を見て「好き」と感じる。それは同時に「この指先を選んだ自分が好き」という肯定。</div>
+          <div class="journey-moment">"これ、すごく好き。来てよかった。"</div>
+        </div>
+      </div>
+      <div class="journey-step">
+        <div class="journey-line"><div class="journey-dot"></div></div>
+        <div class="journey-content">
+          <div class="journey-title">日常 — 肯定の残り香</div>
+          <div class="journey-desc">サロンを出たあとも、指先を見るたびに小さな「好き」が積み重なる。次もまた、自分の「好き」に会いに行きたくなる。</div>
+          <div class="journey-moment">"今日の私、いいかも。"</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="fade-in">
+      <div class="section-label">Brand voice</div>
+      <h2 class="section-title">S/oie の語り口</h2>
+    </div>
+    <div class="voice fade-in delay-1">
+      <div class="voice-row">
+        <div class="voice-label">Tone</div>
+        <div class="voice-content">静かに寄り添う。押し付けない。でも、確信を持っている。</div>
+      </div>
+      <div class="voice-row">
+        <div class="voice-label">Words</div>
+        <div class="voice-content">「似合う」より「好き」。「キレイ」より「私らしい」。「最新」より「あなたらしい」。</div>
+      </div>
+      <div class="voice-row">
+        <div class="voice-label">Never</div>
+        <div class="voice-content">他人との比較。「モテ」「映え」「盛り」。流行を追わせる言葉。</div>
+      </div>
+      <div class="voice-row">
+        <div class="voice-label">Visual</div>
+        <div class="voice-content">ダークトーン × 一筋の光。余白多め。文字は細く、少なく。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="container">
+    <div class="fade-in">
+      <div class="final-label">Brand promise</div>
+      <div class="final-text">
+        あなたの中に、<br>すでに美しさはある。<br><br>
+        S/oie は、それに<em>気づく場所</em>。<br>
+        あなたの「好き」を<br>最高の形にして返す場所。<br><br>
+        <em>You are the silk.</em>
+      </div>
+      <div class="final-logo">S <span class="slash">/</span> oie</div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">&copy; Uluu Inc. All rights reserved.</div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
